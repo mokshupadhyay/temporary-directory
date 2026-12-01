@@ -160,6 +160,30 @@ class TemporaryDirectoryTest extends TestCase
     }
 
     /** @test */
+    public function it_can_use_zero_as_the_name_of_the_temporary_directory()
+    {
+        $temporaryDirectory = (new TemporaryDirectory())
+            ->name('0')
+            ->create();
+
+        $this->assertSame('0', $temporaryDirectory->getName());
+        $this->assertSame(rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.'0', $temporaryDirectory->path());
+
+        $temporaryDirectory->delete();
+    }
+
+    /** @test */
+    public function it_can_use_zero_as_a_path_inside_the_temporary_directory()
+    {
+        $temporaryDirectory = (new TemporaryDirectory())
+            ->name($this->temporaryDirectory)
+            ->create();
+
+        $this->assertSame("{$this->temporaryDirectoryFullPath}/0", $temporaryDirectory->path('0'));
+        $this->assertDirectoryExists("{$this->temporaryDirectoryFullPath}/0");
+    }
+
+    /** @test */
     public function it_can_create_a_subdirectory_in_the_temporary_directory()
     {
         $temporaryDirectory = (new TemporaryDirectory())
