@@ -163,7 +163,7 @@ class TemporaryDirectory
 
     protected function isFilePath(string $path): bool
     {
-        return str_contains($path, '.');
+        return str_contains(basename($path), '.');
     }
 
     protected function deleteDirectory(string $path): bool

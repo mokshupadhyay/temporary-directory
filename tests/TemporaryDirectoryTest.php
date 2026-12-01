@@ -198,6 +198,38 @@ class TemporaryDirectoryTest extends TestCase
     }
 
     /** @test */
+    public function it_creates_a_subdirectory_when_the_name_of_the_temporary_directory_has_a_dot()
+    {
+        $temporaryDirectory = (new TemporaryDirectory())
+            ->name('temporary.directory')
+            ->create();
+
+        $subdirectoryPath = $temporaryDirectory->path('abc');
+
+        $this->assertDirectoryExists($subdirectoryPath);
+
+        $temporaryDirectory->delete();
+    }
+
+    /** @test */
+    public function it_creates_a_subdirectory_when_the_location_has_a_dot()
+    {
+        $location = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.'location.with.dot';
+        mkdir($location);
+
+        $temporaryDirectory = (new TemporaryDirectory($location))
+            ->name($this->temporaryDirectory)
+            ->create();
+
+        $subdirectoryPath = $temporaryDirectory->path('abc');
+
+        $this->assertDirectoryExists($subdirectoryPath);
+
+        $temporaryDirectory->delete();
+        rmdir($location);
+    }
+
+    /** @test */
     public function it_can_create_a_multiple_subdirectories_in_the_temporary_directory()
     {
         $temporaryDirectory = (new TemporaryDirectory())
